@@ -41,57 +41,24 @@ $compteUrl = $utilisateurConnecte ? 'compte.php' : 'connexion.php';
         <?php
         $bdd = getBD();
         cleanupExpiredReservations($bdd);
-        $rep = $bdd->query(
-            "SELECT a.id_art, a.nom, a.quantite, a.prix, a.url_photo, a.description,
-                    COALESCE(AVG(c.note), 0) AS note_moyenne,
-                    COUNT(c.id_commentaire) AS nb_avis
-             FROM articles a
-             LEFT JOIN commentaires c ON a.id_art = c.id_art
-             GROUP BY a.id_art, a.nom, a.quantite, a.prix, a.url_photo, a.description
-             ORDER BY note_moyenne DESC, nb_avis DESC, a.id_art ASC"
-        );
+        $rep = $bdd->query("SELECT id_art, nom, quantite, prix, url_photo, description FROM articles ORDER BY id_art");
         $articles = $rep->fetchAll();
 
-        $meilleureNote = (!empty($articles) && (float) $articles[0]['note_moyenne'] > 0)
-            ? (float) $articles[0]['note_moyenne']
-            : 0.0;
-
-        foreach ($articles as $index => $article):
+        foreach ($articles as $article):
             $id = (int) $article['id_art'];
             $nom = htmlspecialchars($article['nom'], ENT_QUOTES, 'UTF-8');
             $urlPhoto = htmlspecialchars($article['url_photo'] ?? '', ENT_QUOTES, 'UTF-8');
             $quantite = (int) $article['quantite'];
             $prix = number_format((float) $article['prix'], 2, ',', ' ');
             $stockClass = ($quantite === 0) ? 'stock-not-ok' : 'stock-ok';
-            $noteMoyenne = (float) $article['note_moyenne'];
-            $nbAvis = (int) $article['nb_avis'];
-            $estMeilleurProduit = ($meilleureNote > 0 && $index === 0);
         ?>
-            <div class="card<?php echo $estMeilleurProduit ? ' card-top-rated' : ''; ?>">
-                <?php if ($estMeilleurProduit): ?>
-                    <span class="top-rated-badge">★ Meilleure note</span>
-                <?php endif; ?>
+            <div class="card">
                 <div class="card-image">
                     <img src="<?php echo $urlPhoto; ?>" alt="<?php echo $nom; ?>" loading="lazy">
                 </div>
                 <div class="card-info">
                     <p class="product-id">Référence : PC-<?php echo $id; ?></p>
                     <h2><?php echo $nom; ?></h2>
-                    <div class="card-rating">
-                        <?php if ($nbAvis > 0): ?>
-                            <span class="card-stars" aria-label="Note moyenne <?php echo number_format($noteMoyenne, 1, ',', ''); ?> sur 5">
-                                <?php
-                                $filledStars = (int) round($noteMoyenne);
-                                for ($s = 1; $s <= 5; $s++) {
-                                    echo $s <= $filledStars ? '★' : '☆';
-                                }
-                                ?>
-                            </span>
-                            <span class="card-rating-text"><?php echo number_format($noteMoyenne, 1, ',', ''); ?> (<?php echo $nbAvis; ?> avis)</span>
-                        <?php else: ?>
-                            <span class="card-rating-empty">Aucun avis pour le moment</span>
-                        <?php endif; ?>
-                    </div>
                     <p class="quantity <?php echo $stockClass; ?>">Quantité disponible : <?php echo $quantite; ?></p>
                     <strong class="price"><?php echo $prix; ?> €</strong>
                     <form action="article.php" method="post">
