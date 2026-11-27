@@ -41,7 +41,7 @@ CREATE TABLE IF NOT EXISTS `articles` (
   `url_photo` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
   `description` text COLLATE utf8mb4_unicode_ci,
   PRIMARY KEY (`id_art`)
-) ENGINE=InnoDB AUTO_INCREMENT=17 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=31 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
 -- Structure de la table `user`
@@ -199,7 +199,21 @@ INSERT INTO `articles` (`id_art`, `nom`, `quantite`, `prix`, `url_photo`, `descr
 (13, 'VIST Stellar', 8, 1149.99, 'assets/images/VIST-Stellar-PC-Gaming-Ryzen-7-5700X-RAM-32Go-RTX-5060-D-1To-M-2-WIFI-Windows-11-Pro.jpg', 'PC gaming VIST Stellar avec processeur AMD Ryzen 7 5700X, carte graphique RTX 5060, 32 Go de RAM, SSD M.2 de 1 To, Wi-Fi et Windows 11 Pro.'),
 (14, 'Microsoft Surface Pro 7', 10, 599.99, 'assets/images/PC-Hybride-Microsoft-Surface-Pro-7-12-3-Intel-Core-i7-16-Go-RAM-256-Go-D-Argent-Reconditionne.jpg', 'PC hybride Microsoft Surface Pro 7 avec processeur Intel Core i7, 16 Go de RAM et SSD de 256 Go.'),
 (15, 'Sedatech PC Gamer Pro Watercooling Vision XL', 5, 4999.99, 'assets/images/Sedatech-PC-Gamer-Pro-Watercooling-Vision-XL-Intel-Core-Ultra-9-285K-RTX5090-128Go-DDR5-4To-D-M-2-Windows-11.jpg', 'PC gamer Sedatech avec processeur Intel Core Ultra 9 285K, carte graphique RTX 5090, 128 Go de RAM et SSD de 4 To.'),
-(16, 'Lenovo ThinkPad T14 Gen 1', 8, 449.99, 'assets/images/PC-portable-Lenovo-ThinkPad-T14-Gen-1-14-Full-HD-AMD-Ryzen-5-Pro-16-Go-RAM-256-Go-D-Noir-Reconditionne-Grade-B.jpg', 'PC portable Lenovo ThinkPad T14 Gen 1 avec processeur AMD Ryzen 5 Pro, 16 Go de RAM et SSD de 256 Go.');
+(16, 'Lenovo ThinkPad T14 Gen 1', 8, 449.99, 'assets/images/PC-portable-Lenovo-ThinkPad-T14-Gen-1-14-Full-HD-AMD-Ryzen-5-Pro-16-Go-RAM-256-Go-D-Noir-Reconditionne-Grade-B.jpg', 'PC portable Lenovo ThinkPad T14 Gen 1 avec processeur AMD Ryzen 5 Pro, 16 Go de RAM et SSD de 256 Go.'),
+(17, 'Boîtier PC Mars Gaming MC-3TCORE', 14, 79.99, 'assets/images/Boitier-PC-Mars-Semi-Tour-Gaming-Custom-ATX-MC-3TCORE-Triple-Fenetre-en-Verre-Trempe-USB-C-Noir.jpg', 'Boîtier PC semi-tour Mars Gaming MC-3TCORE ATX avec triple fenêtre en verre trempé, port USB-C et châssis noir.'),
+(18, 'Boîtier PC Mars Gaming MC-3T Lite RGB', 18, 54.99, 'assets/images/Boitier-PC-mini-tour-Mars-Gaming-MC-3T-Lite-RGB-Noir.jpg', 'Boîtier PC mini-tour Mars Gaming MC-3T Lite avec éclairage RGB intégré et finition noire.'),
+(19, 'DSGate PC Gamer M2-I', 9, 399.99, 'assets/images/DSGate-PC-Gamer-M2-I-AMD-Ryzen-3-3200G-Vega-8-16-Go-RAM-DDR4-256-Go-D-Windows-11-WiFi.jpg', 'PC gamer DSGate M2-I avec processeur AMD Ryzen 3 3200G, puce Vega 8, 16 Go de RAM DDR4, SSD 256 Go, Wi-Fi et Windows 11.'),
+(20, 'MSI MAG Infinite S3', 6, 1699.99, 'assets/images/PC-gaming-MSI-Mag-Infinite-S3-14NVP7-3040FR-Intel-Core-i7-16-Go-RAM-1-To-D-Nvidia-GeForce-RTX-5070-Noir.jpg', 'PC gaming MSI MAG Infinite S3 avec processeur Intel Core i7, carte graphique Nvidia GeForce RTX 5070, 16 Go de RAM et SSD de 1 To.'),
+(21, 'Asus ProArt P16', 3, 3499.99, 'assets/images/PC-portable-Asus-ProArt-P16-H7607BA-SE378X-16-OLED-120Hz-Ecran-tactile-Nvidia-RTX-Spark-N1X-128-Go-RAM-2-To-D-Noir.jpg', 'PC portable créateur Asus ProArt P16 avec écran tactile OLED 16 pouces 120 Hz, GPU Nvidia RTX, 128 Go de RAM et SSD de 2 To.'),
+(22, 'Asus Vivobook Go 15', 12, 449.99, 'assets/images/PC-portable-Asus-Vivobook-Go-15-E1504FA-BQ5842W-15-6-FHD-60-Hz-AMD-Ryzen-5-8-Go-RAM-256-Go-D-Noir.jpg', 'PC portable Asus Vivobook Go 15 avec écran Full HD 15,6 pouces à 60 Hz, processeur AMD Ryzen 5, 8 Go de RAM et SSD de 256 Go.'),
+(23, 'Asus Zenbook 14 OLED', 7, 1099.99, 'assets/images/PC-portable-Asus-Zenbook-14-UM3406GA-QD207W-14-OLED-60-Hz-AMD-Ryzen-AI-7-16-Go-RAM-512-Go-D-Noir.jpg', 'Ultrabook Asus Zenbook 14 avec écran OLED 14 pouces à 60 Hz, processeur AMD Ryzen AI 7, 16 Go de RAM et SSD de 512 Go.'),
+(24, 'Dell Latitude 5420 (Reconditionné)', 11, 379.99, 'assets/images/PC-portable-Dell-Latitude-5420-14-60-Hz-Intel-Core-i5-16-Go-RAM-256-Go-D-Argent-Reconditionne.jpg', 'PC portable professionnel Dell Latitude 5420 reconditionné avec écran 14 pouces 60 Hz, processeur Intel Core i5, 16 Go de RAM et SSD de 256 Go.'),
+(25, 'HP 15-fc1002nf', 13, 529.99, 'assets/images/PC-portable-HP-15-fc1002nf-15-6-Full-HD-AMD-Ryzen-5-8-Go-RAM-512-Go-D-Argent-naturel.jpg', 'PC portable HP 15 avec écran 15,6 pouces Full HD, processeur AMD Ryzen 5, 8 Go de RAM et SSD de 512 Go.'),
+(26, 'HP OmniBook 3 17', 8, 649.99, 'assets/images/PC-portable-HP-OmniBook-3-17-dp0053nfx-17-3-FHD-AMD-Ryzen-5-Pro-8-Go-RAM-512-Go-D-Argent.jpg', 'PC portable HP OmniBook 3 avec écran 17,3 pouces Full HD, processeur AMD Ryzen 5 Pro, 8 Go de RAM et SSD de 512 Go.'),
+(27, 'Tour PC iTek Dark Cave Aku Blanc', 10, 89.99, 'assets/images/Tour-PC-iTek-DARK-CAVE-AKU-Blanc.jpg', 'Boîtier tour PC iTek Dark Cave Aku au design épuré blanc pour configurations ATX et gaming.'),
+(28, 'Vibox PC Gamer Complet Ryzen 3', 7, 599.99, 'assets/images/Vibox-PC-Gamer-Complet-Ryzen-3-3200G-4-0-GHz-Radeon-Vega-8-16-Go-RAM-1-To-NVMe-Windows-11-WiFi.jpg', 'Pack PC gamer complet Vibox avec processeur AMD Ryzen 3 3200G à 4,0 GHz, puce Radeon Vega 8, 16 Go de RAM, SSD NVMe 1 To, Wi-Fi et Windows 11.'),
+(29, 'Vibox PC Gamer Ryzen 3', 9, 479.99, 'assets/images/Vibox-PC-Gamer-Ryzen-3-3200G-4-0-GHz-Radeon-Vega-8-16-Go-RAM-1-To-NVMe-Windows-11-WiFi.jpg', 'Tour PC gamer Vibox avec processeur AMD Ryzen 3 3200G à 4,0 GHz, puce Radeon Vega 8, 16 Go de RAM, SSD NVMe 1 To, Wi-Fi et Windows 11.'),
+(30, 'VIST PC Gaming Ryzen 7 5700G', 8, 849.99, 'assets/images/VIST-PC-Gaming-RYZEN-7-5700G-RAM-32Go-D-1To-M-2-WIFI-Windows-11-Pro.jpg', 'PC gaming VIST avec processeur AMD Ryzen 7 5700G, 32 Go de RAM, SSD M.2 de 1 To, Wi-Fi et Windows 11 Pro.');
 COMMIT;
 
 /*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;
