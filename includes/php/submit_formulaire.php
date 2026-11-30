@@ -7,6 +7,7 @@ if (session_status() === PHP_SESSION_NONE) {
 
 require_once __DIR__ . '/bd.php';
 require_once __DIR__ . '/csrf.php';
+require_once __DIR__ . '/stripe.php';
 
 $isAjax = !empty($_POST['ajax'])
     || (!empty($_SERVER['HTTP_X_REQUESTED_WITH']) && strtolower($_SERVER['HTTP_X_REQUESTED_WITH']) === 'xmlhttprequest');
@@ -71,25 +72,44 @@ try {
         sendRegistrationError('Cette adresse email existe déjà.', $isAjax);
     }
 
-    $requete = $bdd->prepare(
-        'INSERT INTO `user` (`nom`, `prenom`, `adr`, `num`, `mail`, `mdp`)
-        VALUES (:nom, :prenom, :adresse, :telephone, :email, :mot_de_passe)'
-    );
-
-    $requete->execute([
-        'nom' => $nom,
-        'prenom' => $prenom,
-        'adresse' => $adresse,
-        'telephone' => $telephone,
+    $customer = $stripe->customers->create([
+        'name' => trim($prenom . ' ' . $nom),
         'email' => $email,
-        'mot_de_passe' => password_hash($motDePasse, PASSWORD_DEFAULT),
+        'phone' => $telephone,
+        'address' => ['line1' => $adresse],
     ]);
+    $idStripe = $customer->id;
+
+    try {
+        $requete = $bdd->prepare(
+            'INSERT INTO `user` (`nom`, `prenom`, `adr`, `num`, `mail`, `mdp`, `ID_STRIPE`)
+            VALUES (:nom, :prenom, :adresse, :telephone, :email, :mot_de_passe, :id_stripe)'
+        );
+
+        $requete->execute([
+            'nom' => $nom,
+            'prenom' => $prenom,
+            'adresse' => $adresse,
+            'telephone' => $telephone,
+            'email' => $email,
+            'mot_de_passe' => password_hash($motDePasse, PASSWORD_DEFAULT),
+            'id_stripe' => $idStripe,
+        ]);
+    } catch (Throwable $dbException) {
+        try {
+            $stripe->customers->delete($idStripe);
+        } catch (Throwable $cleanupException) {
+            error_log($cleanupException->getMessage());
+        }
+        throw $dbException;
+    }
 
     $idClient = (int) $bdd->lastInsertId();
     session_regenerate_id(true);
     $_SESSION['id_client'] = $idClient;
     $_SESSION['nom'] = $nom;
     $_SESSION['prenom'] = $prenom;
+    $_SESSION['id_stripe'] = $idStripe;
 
     if ($isAjax) {
         header('Content-Type: application/json; charset=utf-8');
@@ -110,4 +130,7 @@ try {
         sendRegistrationError('Cette adresse email existe déjà.', $isAjax);
     }
     sendRegistrationError('Impossible de créer le compte. Une erreur est survenue.', $isAjax);
+} catch (Throwable $exception) {
+    error_log($exception->getMessage());
+    sendRegistrationError('Impossible de créer le compte Stripe. Veuillez réessayer.', $isAjax);
 }

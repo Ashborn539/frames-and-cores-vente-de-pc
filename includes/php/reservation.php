@@ -201,7 +201,7 @@ function fetchActiveReservations(PDO $bdd, int $idClient): array
 {
     $reservationQuery = $bdd->prepare(
         "SELECT r.id_reservation, r.id_art, r.quantite, r.date_expiration,
-            a.nom, a.prix, a.quantite AS stock_disponible
+            a.nom, a.prix, a.quantite AS stock_disponible, a.ID_STRIPE
         FROM reservations r
         INNER JOIN articles a ON a.id_art = r.id_art
         WHERE r.id_client = :id_client AND r.statut = 'active'

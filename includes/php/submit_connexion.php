@@ -7,6 +7,7 @@ if (session_status() === PHP_SESSION_NONE) {
 
 require_once __DIR__ . '/bd.php';
 require_once __DIR__ . '/csrf.php';
+require_once __DIR__ . '/stripe.php';
 
 $isAjax = !empty($_POST['ajax'])
     || (!empty($_SERVER['HTTP_X_REQUESTED_WITH']) && strtolower($_SERVER['HTTP_X_REQUESTED_WITH']) === 'xmlhttprequest');
@@ -51,7 +52,7 @@ if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
 
 try {
     $bdd = getBD();
-    $requete = $bdd->prepare('SELECT id_user, nom, prenom, mdp FROM `user` WHERE mail = :email LIMIT 1');
+    $requete = $bdd->prepare('SELECT id_user, nom, prenom, adr, num, mail, mdp, ID_STRIPE FROM `user` WHERE mail = :email LIMIT 1');
     $requete->execute(['email' => $email]);
     $utilisateur = $requete->fetch();
 } catch (PDOException $exception) {
@@ -63,10 +64,31 @@ if (!$utilisateur || !password_verify($motDePasse, $utilisateur['mdp'])) {
     handleLoginError('Adresse e-mail ou mot de passe incorrect.', $isAjax);
 }
 
+$idStripe = trim((string) ($utilisateur['ID_STRIPE'] ?? ''));
+if ($idStripe === '') {
+    try {
+        $customer = $stripe->customers->create([
+            'name' => trim((string) $utilisateur['prenom'] . ' ' . (string) $utilisateur['nom']),
+            'email' => (string) $utilisateur['mail'],
+            'phone' => (string) $utilisateur['num'],
+            'address' => ['line1' => (string) $utilisateur['adr']],
+        ]);
+        $idStripe = $customer->id;
+        $updateStripe = $bdd->prepare('UPDATE `user` SET ID_STRIPE = :id_stripe WHERE id_user = :id_user');
+        $updateStripe->execute([
+            'id_stripe' => $idStripe,
+            'id_user' => (int) $utilisateur['id_user'],
+        ]);
+    } catch (Throwable $exception) {
+        error_log($exception->getMessage());
+    }
+}
+
 session_regenerate_id(true);
 $_SESSION['id_client'] = (int) $utilisateur['id_user'];
 $_SESSION['nom'] = $utilisateur['nom'];
 $_SESSION['prenom'] = $utilisateur['prenom'];
+$_SESSION['id_stripe'] = $idStripe;
 
 if ($isAjax) {
     header('Content-Type: application/json; charset=utf-8');

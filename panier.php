@@ -90,7 +90,7 @@ if ($idClient > 0) {
                 <a class="back-to-products" href="./acheter.php">Valider la commande</a>
                 <form action="panier.php" method="post">
                     <input type="hidden" name="csrf_token" value="<?php echo htmlspecialchars($csrfToken, ENT_QUOTES, 'UTF-8'); ?>">
-                    <button class="clear-cart" type="submit" name="vider_panier">Vider le panier</button>
+                    <button class="clear-cart" type="submit" value="" name="vider_panier">Vider le panier</button>
                 </form>
             <?php endif; ?>
         </div>

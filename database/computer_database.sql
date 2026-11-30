@@ -40,6 +40,7 @@ CREATE TABLE IF NOT EXISTS `articles` (
   `prix` float NOT NULL,
   `url_photo` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
   `description` text COLLATE utf8mb4_unicode_ci,
+  `ID_STRIPE` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
   PRIMARY KEY (`id_art`)
 ) ENGINE=InnoDB AUTO_INCREMENT=31 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
@@ -56,6 +57,7 @@ CREATE TABLE IF NOT EXISTS `user` (
   `num` varchar(30) COLLATE utf8mb4_unicode_ci NOT NULL,
   `mail` varchar(254) COLLATE utf8mb4_unicode_ci NOT NULL,
   `mdp` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `ID_STRIPE` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
   PRIMARY KEY (`id_user`),
   UNIQUE KEY `mail` (`mail`)
 ) ENGINE=InnoDB AUTO_INCREMENT=3 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
