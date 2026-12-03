@@ -150,7 +150,6 @@ $(function () {
                 $starsAndTitle.append($('<strong>').addClass('review-title').text(c.titre));
             }
 
-            $starsAndTitle.append($('<span>').addClass('verified-badge').text('✔ Achat vérifié'));
             $top.append($starsAndTitle);
 
             if (c.is_mine) {
@@ -178,7 +177,7 @@ $(function () {
                 .attr('type', 'button')
                 .addClass('btn-like-review' + (c.liked_by_me ? ' is-liked' : ''))
                 .attr('data-comment-id', c.id_commentaire);
-            $likeBtn.append('👍 Utile (');
+            $likeBtn.append('❤️ Utile (');
             $likeBtn.append($('<span>').addClass('like-count').text(c.likes_count));
             $likeBtn.append(')');
 

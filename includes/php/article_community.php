@@ -246,7 +246,6 @@ function getArticleComments(PDO $bdd, int $idArt, int $currentUserId, string $so
             'likes_count' => (int) $row['likes_count'],
             'liked_by_me' => ((int) $row['liked_by_me']) === 1,
             'is_mine' => $currentUserId > 0 && ((int) $row['id_user'] === $currentUserId),
-            'verified_purchase' => true,
         ];
     }
 

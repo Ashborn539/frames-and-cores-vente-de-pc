@@ -11,8 +11,6 @@ if ($idClient === 0) {
     exit;
 }
 
-//var_dump($_SESSION); /////////////////////////////////////////////////////
-
 /**
  * Récupère ou crée l'identifiant client Stripe de l'utilisateur connecté.
  */

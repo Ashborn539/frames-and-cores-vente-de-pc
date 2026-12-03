@@ -167,7 +167,7 @@ if ($article) {
                 <div class="community-section-header">
                     <div>
                         <h2>Avis et commentaires clients</h2>
-                        <p class="community-subtitle">Seuls les acheteurs vérifiés peuvent déposer un avis. Aucune réponse n'est possible sur un commentaire.</p>
+                        <p class="community-subtitle">Seuls les clients ayant acheté ce produit peuvent déposer un avis. Aucune réponse n'est possible sur un commentaire.</p>
                     </div>
                     <div class="reviews-sort-box">
                         <label for="reviews-sort">Trier par :</label>
@@ -223,7 +223,7 @@ if ($article) {
 
                 <?php if ($isLoggedIn && $hasPurchased): ?>
                     <form id="review-form" class="community-form is-hidden" novalidate>
-                        <h3>Publier votre avis vérifié</h3>
+                        <h3>Publier votre avis</h3>
                         <div class="star-picker-group">
                             <span class="star-picker-label">Votre note :</span>
                             <div class="star-picker" role="radiogroup" aria-label="Note de 1 à 5 étoiles">
