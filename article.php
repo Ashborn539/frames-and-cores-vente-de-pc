@@ -298,7 +298,7 @@ if ($article) {
                 <div class="qa-main">
                     <div class="qa-search-bar">
                         <input
-                            type="search"
+                            type="text"
                             id="qa-search-input"
                             placeholder="Rechercher une question déjà posée..."
                             aria-label="Rechercher une question déjà posée"

@@ -4,25 +4,10 @@ declare(strict_types=1);
 // Duree de retention des messages en minutes
 const CHAT_MESSAGE_LIFETIME_MINUTES = 10;
 
-// Recupere la duree active avec possibilite de surcharge via chat_config.json
+// Recupere la duree de retention active en minutes
 function getChatMessageLifetimeMinutes(): int
 {
-    static $dureeDeVie = null;
-    if ($dureeDeVie !== null) {
-        return $dureeDeVie;
-    }
-
-    $cheminConfigJson = __DIR__ . '/../data/chat_config.json';
-    if (file_exists($cheminConfigJson)) {
-        $donnees = json_decode((string) file_get_contents($cheminConfigJson), true);
-        if (isset($donnees['lifetime_minutes']) && is_numeric($donnees['lifetime_minutes'])) {
-            $dureeDeVie = max(1, (int) $donnees['lifetime_minutes']);
-            return $dureeDeVie;
-        }
-    }
-
-    $dureeDeVie = max(1, CHAT_MESSAGE_LIFETIME_MINUTES);
-    return $dureeDeVie;
+    return max(1, CHAT_MESSAGE_LIFETIME_MINUTES);
 }
 
 // Supprime les messages plus vieux que la retention definie
