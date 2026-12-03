@@ -137,10 +137,34 @@ $csrfToken = csrfToken();
 <body class="formulaire">
     <h1>Commande</h1>
     <?php if ($_SERVER['REQUEST_METHOD'] !== 'POST'): ?>
-        <p>Confirmez votre commande pour accéder au paiement sécurisé Stripe.</p>
-        <form action="acheter.php" method="post">
+        <?php
+        $totalCommande = 0.0;
+        foreach ($reservations as $resItem) {
+            $totalCommande += ((int) $resItem['quantite']) * ((float) $resItem['prix']);
+        }
+        ?>
+        <form class="checkout-card" action="acheter.php" method="post">
             <input type="hidden" name="csrf_token" value="<?php echo htmlspecialchars($csrfToken, ENT_QUOTES, 'UTF-8'); ?>">
-            <button type="submit" class="btn">Procéder au paiement</button>
+            <p class="checkout-lead">Confirmez votre commande pour accéder au paiement sécurisé Stripe.</p>
+
+            <ul class="checkout-summary">
+                <?php foreach ($reservations as $resItem): ?>
+                    <?php $sousTotal = ((int) $resItem['quantite']) * ((float) $resItem['prix']); ?>
+                    <li>
+                        <span class="checkout-item-row">
+                            <span><?php echo htmlspecialchars($resItem['nom'], ENT_QUOTES, 'UTF-8'); ?> &times; <?php echo (int) $resItem['quantite']; ?></span>
+                            <strong><?php echo number_format($sousTotal, 2, ',', ' '); ?> €</strong>
+                        </span>
+                    </li>
+                <?php endforeach; ?>
+            </ul>
+
+            <div class="checkout-total">
+                <span>Total à payer</span>
+                <strong><?php echo number_format($totalCommande, 2, ',', ' '); ?> €</strong>
+            </div>
+
+            <button type="submit" class="btn checkout-btn">Procéder au paiement</button>
         </form>
         <p class="formulaire-link"><a href="./panier.php">Retour au panier</a></p>
     <?php else: ?>

@@ -173,7 +173,7 @@ $(function () {
                 .attr('type', 'button')
                 .addClass('btn-like-review' + (c.liked_by_me ? ' is-liked' : ''))
                 .attr('data-comment-id', c.id_commentaire);
-            $likeBtn.append('❤️ Utile (');
+            $likeBtn.append('👍(');
             $likeBtn.append($('<span>').addClass('like-count').text(c.likes_count));
             $likeBtn.append(')');
 
