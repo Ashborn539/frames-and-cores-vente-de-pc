@@ -289,7 +289,7 @@ function questionThreadMatchesSearch(array $node, string $searchLower): bool
 /**
  * Récupère les questions et réponses imbriquées d'un article sous forme d'arbre.
  */
-function getArticleQuestionsTree(PDO $bdd, int $idArt, int $currentUserId, string $search = '', string $filter = 'all'): array
+function getArticleQuestionsTree(PDO $bdd, int $idArt, int $currentUserId, string $search = ''): array
 {
     // shortcut: charge toutes les questions de l'article en mémoire ; passer au filtrage SQL si >1000 questions/article
     $stmt = $bdd->prepare(
@@ -345,27 +345,15 @@ function getArticleQuestionsTree(PDO $bdd, int $idArt, int $currentUserId, strin
 
     $totalQuestions = count($allRoots);
 
-    // Tri des questions racines : plus récentes en premier par défaut (départage par id décroissant)
-    usort($allRoots, static function (array $a, array $b) use ($filter): int {
-        if ($filter === 'most_replies') {
-            $cmp = $b['reply_count'] <=> $a['reply_count'];
-            if ($cmp !== 0) {
-                return $cmp;
-            }
-        }
+    // Tri des questions racines : plus récentes en premier (départage par id décroissant)
+    usort($allRoots, static function (array $a, array $b): int {
         return ($b['timestamp'] <=> $a['timestamp']) ?: ($b['id_question'] <=> $a['id_question']);
     });
 
     $searchClean = trim($search);
     $searchLower = mb_strtolower($searchClean, 'UTF-8');
 
-    $filteredRoots = array_values(array_filter($allRoots, static function (array $root) use ($filter, $searchLower): bool {
-        if ($filter === 'answered' && $root['reply_count'] === 0) {
-            return false;
-        }
-        if ($filter === 'unanswered' && $root['reply_count'] > 0) {
-            return false;
-        }
+    $filteredRoots = array_values(array_filter($allRoots, static function (array $root) use ($searchLower): bool {
         return questionThreadMatchesSearch($root, $searchLower);
     }));
 

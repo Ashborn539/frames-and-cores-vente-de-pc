@@ -88,7 +88,7 @@ if ($article) {
     $hasPurchased = $isLoggedIn ? hasUserPurchasedArticle($bdd, $idClient, $id) : false;
     $ratingStats = getArticleRatingStats($bdd, $id);
     $comments = getArticleComments($bdd, $id, $idClient, 'recent');
-    $questionsData = getArticleQuestionsTree($bdd, $id, $idClient, '', 'all');
+    $questionsData = getArticleQuestionsTree($bdd, $id, $idClient, '');
 }
 ?>
 <!DOCTYPE html>
@@ -295,45 +295,21 @@ if ($article) {
                     </form>
                 <?php endif; ?>
 
-                <div class="qa-layout">
-                    <aside class="qa-sidebar">
-                        <div class="qa-filter-group">
-                            <h3>Trier / filtrer</h3>
-                            <label class="qa-filter-option">
-                                <input type="radio" name="qa_filter" value="all" checked>
-                                <span>Les plus récentes</span>
-                            </label>
-                            <label class="qa-filter-option">
-                                <input type="radio" name="qa_filter" value="most_replies">
-                                <span>Les plus discutées</span>
-                            </label>
-                            <label class="qa-filter-option">
-                                <input type="radio" name="qa_filter" value="answered">
-                                <span>Ayant des réponses</span>
-                            </label>
-                            <label class="qa-filter-option">
-                                <input type="radio" name="qa_filter" value="unanswered">
-                                <span>N'ayant pas de réponse</span>
-                            </label>
-                        </div>
-                    </aside>
+                <div class="qa-main">
+                    <div class="qa-search-bar">
+                        <input
+                            type="search"
+                            id="qa-search-input"
+                            placeholder="Rechercher une question déjà posée..."
+                            aria-label="Rechercher une question déjà posée"
+                        >
+                        <button type="button" id="qa-search-clear" class="qa-search-clear is-hidden" aria-label="Effacer la recherche">&times;</button>
+                    </div>
 
-                    <div class="qa-main">
-                        <div class="qa-search-bar">
-                            <input
-                                type="search"
-                                id="qa-search-input"
-                                placeholder="Rechercher une question déjà posée..."
-                                aria-label="Rechercher une question déjà posée"
-                            >
-                            <button type="button" id="qa-search-clear" class="qa-search-clear is-hidden" aria-label="Effacer la recherche">&times;</button>
-                        </div>
+                    <div id="qa-list-feedback" class="community-feedback" aria-live="polite"></div>
 
-                        <div id="qa-list-feedback" class="community-feedback" aria-live="polite"></div>
-
-                        <div id="questions-list" class="questions-list">
-                            <noscript><p class="community-empty">Activez JavaScript pour consulter les questions et réponses.</p></noscript>
-                        </div>
+                    <div id="questions-list" class="questions-list">
+                        <noscript><p class="community-empty">Activez JavaScript pour consulter les questions et réponses.</p></noscript>
                     </div>
                 </div>
             </div>

@@ -48,10 +48,6 @@ $(function () {
         $el.removeClass('is-error is-success').empty();
     }
 
-    function getCurrentQaFilter() {
-        return $('input[name="qa_filter"]:checked').val() || 'all';
-    }
-
     function getCurrentQaSearch() {
         return $.trim($qaSearchInput.val() || '');
     }
@@ -449,17 +445,11 @@ $(function () {
                         .addClass('community-empty')
                         .text('Aucune question trouvée pour « ' + searchTerm + ' ». Vous pouvez la poser ci-dessus.')
                 );
-            } else if (total === 0) {
-                $questionsList.append(
-                    $('<p>')
-                        .addClass('community-empty')
-                        .text('Aucune question posée pour le moment. Soyez le premier à en poser une !')
-                );
             } else {
                 $questionsList.append(
                     $('<p>')
                         .addClass('community-empty')
-                        .text('Aucune question ne correspond à ce filtre.')
+                        .text('Aucune question posée pour le moment. Soyez le premier à en poser une !')
                 );
             }
             return;
@@ -476,8 +466,7 @@ $(function () {
 
         $.getJSON('includes/php/api_questions.php', {
             id_art: idArt,
-            search: search,
-            filter: getCurrentQaFilter()
+            search: search
         })
         .done(function (res) {
             if (res && res.success) {
@@ -519,8 +508,7 @@ $(function () {
                 csrf_token: csrfToken,
                 id_art: idArt,
                 contenu: contenu,
-                search: getCurrentQaSearch(),
-                filter: getCurrentQaFilter()
+                search: getCurrentQaSearch()
             }
         })
         .done(function (res) {
@@ -578,8 +566,7 @@ $(function () {
                 id_art: idArt,
                 id_parent: parentId,
                 contenu: contenu,
-                search: getCurrentQaSearch(),
-                filter: getCurrentQaFilter()
+                search: getCurrentQaSearch()
             }
         })
         .done(function (res) {
@@ -612,8 +599,7 @@ $(function () {
                 action: 'delete',
                 csrf_token: csrfToken,
                 id_question: idQuestion,
-                search: getCurrentQaSearch(),
-                filter: getCurrentQaFilter()
+                search: getCurrentQaSearch()
             }
         })
         .done(function (res) {
@@ -628,7 +614,7 @@ $(function () {
         });
     });
 
-    // ---- Recherche et filtrage en direct ----
+    // ---- Recherche en direct ----
     $qaSearchInput.on('input', function () {
         $qaSearchClear.toggleClass('is-hidden', getCurrentQaSearch() === '');
         clearTimeout(qaSearchTimer);
@@ -638,10 +624,6 @@ $(function () {
     $qaSearchClear.on('click', function () {
         $qaSearchInput.val('');
         $(this).addClass('is-hidden');
-        refreshQuestions();
-    });
-
-    $('input[name="qa_filter"]').on('change', function () {
         refreshQuestions();
     });
 

@@ -17,13 +17,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'GET') {
     $idClient = (int) ($_SESSION['id_client'] ?? 0);
     $idArt = filter_input(INPUT_GET, 'id_art', FILTER_VALIDATE_INT) ?: 0;
     $search = (string) ($_GET['search'] ?? '');
-    $filter = (string) ($_GET['filter'] ?? 'all');
 
     if (!articleExists($bdd, $idArt)) {
         sendJsonResponse(404, ['success' => false, 'message' => 'Article introuvable.']);
     }
 
-    $data = getArticleQuestionsTree($bdd, $idArt, $idClient, $search, $filter);
+    $data = getArticleQuestionsTree($bdd, $idArt, $idClient, $search);
     sendJsonResponse(200, array_merge(['success' => true], $data));
 }
 
@@ -31,7 +30,6 @@ $idClient = requireAuthenticatedPostClient('Vous devez être connecté pour publ
 $action = (string) ($_POST['action'] ?? '');
 $idArt = filter_input(INPUT_POST, 'id_art', FILTER_VALIDATE_INT) ?: 0;
 $search = (string) ($_POST['search'] ?? '');
-$filter = (string) ($_POST['filter'] ?? 'all');
 
 try {
     if ($action === 'add') {
@@ -73,7 +71,7 @@ try {
             'contenu' => $contenuCheck['text'],
         ]);
 
-        $data = getArticleQuestionsTree($bdd, $idArt, $idClient, $search, $filter);
+        $data = getArticleQuestionsTree($bdd, $idArt, $idClient, $search);
         sendJsonResponse(201, array_merge([
             'success' => true,
             'message' => $idParent === null ? 'Votre question a été publiée.' : 'Votre réponse a été publiée.',
@@ -102,7 +100,7 @@ try {
         $stmtDel->execute(['id' => $idQuestion, 'id_user' => $idClient]);
 
         $targetArt = (int) $row['id_art'];
-        $data = getArticleQuestionsTree($bdd, $targetArt, $idClient, $search, $filter);
+        $data = getArticleQuestionsTree($bdd, $targetArt, $idClient, $search);
         sendJsonResponse(200, array_merge([
             'success' => true,
             'message' => 'Message supprimé.',
