@@ -94,7 +94,7 @@ $(function () {
         $.ajax({
             url: 'includes/php/chat_send.php',
             method: 'POST',
-            data: { message: message },
+            data: { message: message, csrf_token: String($chatForm.data('csrf-token') || '') },
             dataType: 'json'
         })
         .done(function () {

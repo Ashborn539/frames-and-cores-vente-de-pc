@@ -18,6 +18,20 @@ function csrfToken(): string
 }
 
 /**
+ * Jeton CSRF dédié au tchat, stable pendant toute la session.
+ * Séparé de csrfToken() pour ne pas être évincé par les autres formulaires
+ * (le widget reste ouvert longtemps et peut coexister avec d'autres onglets).
+ */
+function chatCsrfToken(): string
+{
+    if (empty($_SESSION['chat_csrf_token']) || !is_string($_SESSION['chat_csrf_token'])) {
+        $_SESSION['chat_csrf_token'] = bin2hex(random_bytes(32));
+    }
+
+    return $_SESSION['chat_csrf_token'];
+}
+
+/**
  * Vérifie si le jeton fourni correspond à l'un des jetons valides de la session.
  */
 function isValidCsrfToken(?string $token): bool

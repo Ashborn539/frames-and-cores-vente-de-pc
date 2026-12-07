@@ -20,6 +20,13 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     exit;
 }
 
+$jetonChat = (string) ($_POST['csrf_token'] ?? '');
+if ($jetonChat === '' || empty($_SESSION['chat_csrf_token']) || !hash_equals((string) $_SESSION['chat_csrf_token'], $jetonChat)) {
+    http_response_code(403);
+    echo json_encode(['success' => false, 'message' => 'Requête refusée. Rechargez la page et réessayez.']);
+    exit;
+}
+
 $message = trim((string) ($_POST['message'] ?? ''));
 $longueurMessage = mb_strlen($message, 'UTF-8');
 

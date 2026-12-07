@@ -3,6 +3,7 @@ if (session_status() === PHP_SESSION_NONE) {
     session_start();
 }
 require_once __DIR__ . '/chat_config.php';
+require_once __DIR__ . '/csrf.php';
 $estConnecte = !empty($_SESSION['id_client']);
 $dureeMinutes = getChatMessageLifetimeMinutes();
 ?>
@@ -25,7 +26,7 @@ $dureeMinutes = getChatMessageLifetimeMinutes();
 
         <div class="chat-footer">
             <?php if ($estConnecte): ?>
-                <form id="chat-form" autocomplete="off">
+                <form id="chat-form" autocomplete="off" data-csrf-token="<?php echo htmlspecialchars(chatCsrfToken(), ENT_QUOTES, 'UTF-8'); ?>">
                     <input 
                         type="text" 
                         id="chat-input" 
